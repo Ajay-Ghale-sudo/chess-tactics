@@ -1,0 +1,112 @@
+{
+  "RootObject": {
+    "__guid": "3b5f9ad3-a0ed-4a56-8187-b4d83dcbbf13",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "TestQuad",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "world",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.MeshComponent",
+        "__guid": "42c3674b-36a3-436d-91ad-ecec22a54cbf",
+        "__enabled": true,
+        "Flags": 0,
+        "ColliderFlags": 0,
+        "Collision": "Mesh",
+        "Color": "1,1,1,1",
+        "Elasticity": null,
+        "Friction": null,
+        "HideInGame": false,
+        "IsTrigger": false,
+        "Mesh": {
+          "Topology": "H4sIAAAAAAAACk2MCQoAIQzE4qqr//9wJdiCA6WQOQawgcbVBwzgT+bJXi0gIkLeM68q69fXm7n1bsv1a6skN2tH394B6DpJeKAAAAA=",
+          "Positions": [
+            "-28,-28,0",
+            "28,-28,0",
+            "28,28,0",
+            "-28,28,0"
+          ],
+          "Blends": [
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0"
+          ],
+          "Colors": [
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0",
+            "0,0,0,0"
+          ],
+          "TextureCoord": [
+            "0.1875,0.1875",
+            "0,0",
+            "0.1875,-0.25",
+            "0,0",
+            "-0.25,-0.25",
+            "0,0",
+            "-0.25,0.1875",
+            "0,0"
+          ],
+          "MaterialIndex": [
+            0
+          ],
+          "EdgeFlags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "Materials": [
+            "materials/dev/reflectivity_30.vmat"
+          ]
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OnObjectTriggerEnter": null,
+        "OnObjectTriggerExit": null,
+        "OnTriggerEnter": null,
+        "OnTriggerExit": null,
+        "RenderType": "On",
+        "RollingResistance": null,
+        "SmoothingAngle": 40,
+        "Static": true,
+        "Surface": null,
+        "SurfaceVelocity": "0,0,0"
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

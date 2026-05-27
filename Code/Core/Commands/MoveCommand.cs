@@ -22,7 +22,7 @@ public sealed class MoveCommand : IUndoableCommand
 		if ( _unit.MoveBudget <= 0 ) { return false; }
 		if ( !state.Grid.InBounds( _targetX, _targetY ) ) { return false; }
 
-		var reachable = state.Grid.GetReachableTiles( _unit.GridX, _unit.GridY, _unit.MoveBudget );
+		var reachable = state.Grid.GetReachableTiles( _unit.GridX, _unit.GridY, _unit.MoveBudget, (byte)_unit.UnitTeam, _unit.Archetype.Kind, _unit.Archetype.StepX, _unit.Archetype.StepY );
 		int targetIdx = _targetY * state.Grid.Width + _targetX;
 		return reachable.CostByTile[targetIdx] != -1;
 	}
@@ -31,20 +31,21 @@ public sealed class MoveCommand : IUndoableCommand
 	{
 		if ( !CanExecute( state ) ) { return ActionResult.Fail( "Move is not legal." ); }
 
-		var reachable = state.Grid.GetReachableTiles( _unit.GridX, _unit.GridY, _unit.MoveBudget );
+		var reachable = state.Grid.GetReachableTiles( _unit.GridX, _unit.GridY, _unit.MoveBudget, (byte)_unit.UnitTeam, _unit.Archetype.Kind, _unit.Archetype.StepX, _unit.Archetype.StepY );
 		int targetIdx = _targetY * state.Grid.Width + _targetX;
 		int cost = reachable.CostByTile[targetIdx];
 
 		_previousX = _unit.GridX;
 		_previousY = _unit.GridY;
-		_previousBudget -= _unit.MoveBudget;
+		_previousBudget = _unit.MoveBudget;
 
+		state.Grid.Vacate( _unit.GridX, _unit.GridY );
 		_unit.GridX = _targetX;
 		_unit.GridY = _targetY;
 		_unit.MoveBudget -= cost;
+		state.Grid.Occupy( _targetX, _targetY, _unit.UnitIndex, (byte)_unit.UnitTeam );
 
 		_executed = true;
-		// add things like scoped undo in here
 		return ActionResult.Ok();
 	}
 
@@ -52,11 +53,12 @@ public sealed class MoveCommand : IUndoableCommand
 	{
 		if ( !_executed ) { return; }
 
+		state.Grid.Vacate( _unit.GridX, _unit.GridY );
 		_unit.GridX = _previousX;
 		_unit.GridY = _previousY;
 		_unit.MoveBudget = _previousBudget;
+		state.Grid.Occupy( _previousX, _previousY, _unit.UnitIndex, (byte)_unit.UnitTeam );
 
 		_executed = false;
-		// eventually, when setup scoped undo, create a struct of all changes each turn with static undomanager, walk back through struct when undo.
 	}
 }

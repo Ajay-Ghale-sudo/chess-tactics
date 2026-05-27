@@ -151,7 +151,7 @@
       "__version": 2,
       "Flags": 0,
       "Name": "Plane",
-      "Position": "0,0,0",
+      "Position": "1601.27271,0,0",
       "Rotation": "0,0,0,1",
       "Scale": "5,5,5",
       "Tags": "",
@@ -223,7 +223,7 @@
       "__version": 2,
       "Flags": 0,
       "Name": "Cube",
-      "Position": "21.4168205,74.1243973,14.4015903",
+      "Position": "1622.68958,74.1243973,14.4015903",
       "Rotation": "1.81932798E-08,-8.23505879E-17,0.305232495,0.952278018",
       "Scale": "0.563288927,0.563288927,0.563288927",
       "Tags": "",
@@ -342,7 +342,7 @@
       "__version": 2,
       "Flags": 0,
       "Name": "Cube (1)",
-      "Position": "40.8134804,46.9757195,14.4015903",
+      "Position": "1642.08618,46.9757195,14.4015903",
       "Rotation": "1.81932798E-08,-8.23505879E-17,0.305232495,0.952278018",
       "Scale": "0.563288927,0.563288927,0.563288927",
       "Tags": "",
@@ -449,7 +449,7 @@
       "__version": 2,
       "Flags": 0,
       "Name": "Cube (2)",
-      "Position": "49.5370712,34.0889587,43.6761398",
+      "Position": "1650.80981,34.0889587,43.6761398",
       "Rotation": "1.81932798E-08,-8.23505879E-17,0.305232495,0.952278018",
       "Scale": "0.563288927,0.563288927,0.563288927",
       "Tags": "",
@@ -556,7 +556,7 @@
       "__version": 2,
       "Flags": 0,
       "Name": "Camera",
-      "Position": "-267.451996,-379.653015,297.790314",
+      "Position": "0,0,300",
       "Rotation": "-0.144858196,0.286023915,0.427963108,0.845017076",
       "Scale": "1,1,1",
       "Tags": "",
@@ -648,6 +648,66 @@
           "OnComponentUpdate": null,
           "Scale": 0.2,
           "TexelSize": 1
+        },
+        {
+          "__type": "ChessController",
+          "__guid": "989cbc8b-fa6e-4016-b195-c3e0874e27df",
+          "__enabled": true,
+          "Flags": 0,
+          "Board": {
+            "_type": "component",
+            "component_id": "e4f4e6d1-849e-4085-968a-a644a4b3b23b",
+            "go": "85f02c3f-b072-4abf-9977-6fd649bb0817",
+            "component_type": "BoardRenderer"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PlayerTeam": "RedTeam",
+          "UnitPrefab": {
+            "_type": "gameobject",
+            "prefab": "test/testpawn.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "85f02c3f-b072-4abf-9977-6fd649bb0817",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Object",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "BoardRenderer",
+          "__guid": "e4f4e6d1-849e-4085-968a-a644a4b3b23b",
+          "__enabled": true,
+          "Flags": 0,
+          "Height": 10,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "TilePrefab": {
+            "_type": "gameobject",
+            "prefab": "test/testquad.prefab"
+          },
+          "Width": 10
         }
       ],
       "Children": []
@@ -675,14 +735,14 @@
       "CustomBounds": false
     },
     "GameObjectSystems": {
-      "Sandbox.SelectionSetsSystem": {
-        "Data": {
-          "SelectionSets": []
-        }
-      },
       "Sandbox.Clutter.ClutterGridSystem": {
         "Storage": {
           "$blob": "2d778010-9552-4c0d-8970-cf8fbc60c515"
+        }
+      },
+      "Sandbox.SelectionSetsSystem": {
+        "Data": {
+          "SelectionSets": []
         }
       }
     }
