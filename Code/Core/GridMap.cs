@@ -54,7 +54,10 @@ public class GridMap
 		_teamByTile[idx] = 0;
 	}
 
-	public MoveResult GetReachableTiles( int startX, int startY, int budget, byte movingTeam, MovementKind kind, int[] stepX, int[] stepY )
+	private static readonly int[] AdjacentX = { 1, -1, 0, 0, 1, 1, -1, -1 };
+	private static readonly int[] AdjacentY = { 0, 0, 1, -1, 1, -1, 1, -1 };
+
+	public MoveResult GetReachableTiles( int startX, int startY, int range, byte movingTeam, bool canCrossPits = false )
 	{
 		Array.Fill( _costByTile, -1 );
 		Array.Fill( _cameFrom, -1 );
@@ -62,16 +65,6 @@ public class GridMap
 		int startIdx = startY * Width + startX;
 		_costByTile[startIdx] = 0;
 
-		return kind switch
-		{
-			MovementKind.FloodFill => FloodFill( startIdx, budget, movingTeam, stepX, stepY ),
-			MovementKind.Jump => JumpFill( startX, startY, startIdx, movingTeam, stepX, stepY ),
-			_ => new MoveResult { CostByTile = _costByTile, CameFrom = _cameFrom }
-		};
-	}
-
-	private MoveResult FloodFill( int startIdx, int budget, byte movingTeam, int[] stepX, int[] stepY )
-	{
 		_frontier.Clear();
 		_frontier.Enqueue( startIdx, 0 );
 
@@ -82,19 +75,20 @@ public class GridMap
 			if ( currentIdx != startIdx && _teamByTile[currentIdx] != 0 && _teamByTile[currentIdx] != movingTeam )
 				continue;
 
-			int currentX = currentIdx % Width;
-			int currentY = currentIdx / Width;
+			int cx = currentIdx % Width;
+			int cy = currentIdx / Width;
 			Tile currentTile = _tiles[currentIdx];
 
-			for ( int i = 0; i < stepX.Length; i++ )
+			for ( int i = 0; i < 8; i++ )
 			{
-				int newX = currentX + stepX[i];
-				int newY = currentY + stepY[i];
-				if ( !InBounds( newX, newY ) ) continue;
+				int nx = cx + AdjacentX[i];
+				int ny = cy + AdjacentY[i];
+				if ( !InBounds( nx, ny ) ) continue;
 
-				int nextIdx = newY * Width + newX;
+				int nextIdx = ny * Width + nx;
 				Tile nextTile = _tiles[nextIdx];
 				if ( !nextTile.IsWalkable ) continue;
+				if ( !canCrossPits && nextTile.IsCrossable ) continue;
 
 				byte nextTeam = _teamByTile[nextIdx];
 				if ( nextTeam != 0 && nextTeam == movingTeam ) continue;
@@ -103,7 +97,7 @@ public class GridMap
 				if ( heightDiff > MaxClimb ) continue;
 
 				int newCost = currentCost + 1 + heightDiff;
-				if ( newCost > budget ) continue;
+				if ( newCost > range ) continue;
 
 				int existing = _costByTile[nextIdx];
 				if ( existing == -1 || newCost < existing )
@@ -118,27 +112,6 @@ public class GridMap
 		return new MoveResult { CostByTile = _costByTile, CameFrom = _cameFrom };
 	}
 
-	private MoveResult JumpFill( int startX, int startY, int startIdx, byte movingTeam, int[] stepX, int[] stepY )
-	{
-		for ( int i = 0; i < stepX.Length; i++ )
-		{
-			int newX = startX + stepX[i];
-			int newY = startY + stepY[i];
-			if ( !InBounds( newX, newY ) ) continue;
-
-			int nextIdx = newY * Width + newX;
-			Tile nextTile = _tiles[nextIdx];
-			if ( !nextTile.IsWalkable ) continue;
-
-			byte nextTeam = _teamByTile[nextIdx];
-			if ( nextTeam != 0 && nextTeam == movingTeam ) continue;
-
-			_costByTile[nextIdx] = 1;
-			_cameFrom[nextIdx] = startIdx;
-		}
-
-		return new MoveResult { CostByTile = _costByTile, CameFrom = _cameFrom };
-	}
     public ReadOnlySpan<int> BuildPath(MoveResult result, (int x, int y) start, (int x, int y) goal)
     {
 		int startIdx = start.y * Width + start.x;

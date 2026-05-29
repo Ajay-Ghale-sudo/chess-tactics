@@ -1,1 +1,1 @@
-public enum MovementKind : byte { FloodFill, Jump }
+public enum MovementKind : byte { FloodFill, Jump, Slide }
