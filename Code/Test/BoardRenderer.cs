@@ -1,5 +1,6 @@
 using System;
 
+// this whole class is for testing purposes, non-final
 public sealed class BoardRenderer : Component
 {
 	[Property] public int Width { get; set; } = 40;

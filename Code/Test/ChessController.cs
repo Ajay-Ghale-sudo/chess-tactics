@@ -19,8 +19,8 @@ public sealed class ChessController : Component
 		Mouse.Visibility = MouseVisibility.Visible;
 
 		State = new GameState( Board.Grid );
-		SpawnUnit( Unit.Team.RedTeam, Archetypes.Knight, 3, 4 );
-		SpawnUnit( Unit.Team.BlueTeam, Archetypes.Knight, 5, 4 );
+		SpawnUnit( Unit.Team.RedTeam, Archetypes.King, 3, 4 );
+		SpawnUnit( Unit.Team.BlueTeam, Archetypes.King, 5, 4 );
 	}
 
 	private Unit SpawnUnit( Unit.Team team, byte archetypeId, int gridX, int gridY )
@@ -79,11 +79,8 @@ public sealed class ChessController : Component
 		if ( unit.MoveBudget <= 0 ) return;
 
 		_selectedUnit = unit;
-		var arch = unit.Archetype;
-		Log.Info( $"ArchetypeId={unit.ArchetypeId} Name={arch.Name} Kind={arch.Kind} StepX={arch.StepX} StepY={arch.StepY}" );
-		_cachedReachable = State.Grid.GetReachableTiles( gx, gy, unit.MoveBudget, (byte)PlayerTeam, arch.Kind, arch.StepX, arch.StepY );
+		_cachedReachable = State.Grid.GetReachableTiles( gx, gy, unit.MoveBudget, (byte)PlayerTeam );
 		HighlightReachable();
-		Log.Info( $"Selected unit {occupant} at ({gx}, {gy})" );
 	}
 
 	private void TryAct( int gx, int gy )
@@ -98,18 +95,11 @@ public sealed class ChessController : Component
 
 		int occupant = State.Grid.GetOccupant( gx, gy );
 
-		ActionResult result;
+		Action action = occupant != -1
+			? new AttackAction( _selectedUnit.UnitIndex, gx, gy )
+			: new WalkAction( _selectedUnit.UnitIndex, gx, gy );
 
-		if ( occupant != -1 )
-		{
-			var cmd = new AttackCommand( _selectedUnit, gx, gy );
-			result = cmd.Execute( State );
-		}
-		else
-		{
-			var cmd = new MoveCommand( _selectedUnit, gx, gy );
-			result = cmd.Execute( State );
-		}
+		var result = State.ProcessAction( action );
 
 		if ( result.Success )
 			SyncUnitPosition( _selectedUnit );
