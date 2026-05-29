@@ -27,3 +27,6 @@ code/Properties/*
 
 # Exported / standalone games
 Exports/
+
+# Personal Claude Code config
+CLAUDE.local.md
