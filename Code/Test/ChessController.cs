@@ -87,7 +87,7 @@ public sealed class ChessController : Component
 	{
 		int tileIdx = gy * State.Grid.Width + gx;
 
-		if ( _cachedReachable.CostByTile[tileIdx] == -1 )
+		if ( _cachedReachable.GetCost( tileIdx ) == -1 )
 		{
 			Deselect();
 			return;
@@ -118,7 +118,7 @@ public sealed class ChessController : Component
 		int total = State.Grid.Width * State.Grid.Height;
 		for ( int i = 0; i < total; i++ )
 		{
-			if ( _cachedReachable.CostByTile[i] == -1 )
+			if ( _cachedReachable.GetCost( i ) == -1 )
 			{
 				Board.SetTileColor( i, Color.Red );
 			}

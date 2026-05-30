@@ -23,7 +23,7 @@ public sealed class AttackAction : Action
 
 		var reachable = Grid.GetReachableTiles( unit.GridX, unit.GridY, unit.MoveBudget, (byte)unit.UnitTeam );
 		int targetIdx = _targetY * Grid.Width + _targetX;
-		int cost = reachable.CostByTile[targetIdx];
+		int cost = reachable.GetCost( targetIdx );
 		if ( cost == -1 ) return Fail( "Target not reachable." );
 
 		target.IsCaptured = true;

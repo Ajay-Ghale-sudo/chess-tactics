@@ -696,7 +696,7 @@
           "__guid": "e4f4e6d1-849e-4085-968a-a644a4b3b23b",
           "__enabled": true,
           "Flags": 0,
-          "Height": 10,
+          "Height": 20,
           "OnComponentDestroy": null,
           "OnComponentDisabled": null,
           "OnComponentEnabled": null,
@@ -707,7 +707,7 @@
             "_type": "gameobject",
             "prefab": "test/testquad.prefab"
           },
-          "Width": 10
+          "Width": 20
         }
       ],
       "Children": []

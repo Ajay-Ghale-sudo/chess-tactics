@@ -1,6 +1,6 @@
 public sealed class Unit : Component
 {
-	public enum FacingDirection : byte { Right, Left, Up, Down }
+	public enum FacingDirection : byte { None, Right, Left, Up, Down }
 	public enum Team : byte { None, RedTeam, BlueTeam }
 	public Team UnitTeam { get; set; }
 	public byte ArchetypeId { get; set; }
